@@ -40,11 +40,26 @@ This script will also create one helpful bash script invoking `text2workspace` p
 
 - To offer more flexibility in event categories which may not entirely rely on one pT variable only (such as scale factor measurements for two or more variables, where the categories do not have to follow in the grid fashion), instead of only defining pT ranges, **you can (and must) define your own event categories**. This means, for each event category, you must include all the variables needed in the rule associated with the category.
 
+### What's inside the output ROOT file
+The output ROOT file contains _all_ 1D histograms including passing and failing distributions. The naming convention is as follows:
+- For data histograms, `data_{VARIABLE_NAME}_{EVENT_CATEGORY}_pass` or `data_{VARIABLE_NAME}_{EVENT_CATEGORY}_fail`
+- For MC histograms, 
+    - `{TAGGING_CATEGORY}_{VARIABLE_NAME}_{EVENT_CATEGORY}_pass_nominal`
+    - `{TAGGING_CATEGORY}_{VARIABLE_NAME}_{EVENT_CATEGORY}_pass_{UNCERTAINTY}Up`
+    - `{TAGGING_CATEGORY}_{VARIABLE_NAME}_{EVENT_CATEGORY}_pass_{UNCERTAINTY}Down`
+    - `{TAGGING_CATEGORY}_{VARIABLE_NAME}_{EVENT_CATEGORY}_fail_nominal`
+    - `{TAGGING_CATEGORY}_{VARIABLE_NAME}_{EVENT_CATEGORY}_fail_{UNCERTAINTY}Up`
+    - `{TAGGING_CATEGORY}_{VARIABLE_NAME}_{EVENT_CATEGORY}_fail_{UNCERTAINTY}Down`
+
+If `--diagnosis` option is turned on for `make_histograms.py`, another ROOT file, per event category, will be created with the name `diagnosis_{EVENT_CATEGORY}.root` The naming convention in this file is 
+`{PROCESS}_{VARIABLE_NAME}_{UNCERTAINTY}_{up|down}_{FILE_INDEX}_{EVENT_CATEGORY}_{TAGGING_CATEGORY}_{pass|fail}`
+where `FILE_INDEX` represents the order of the input file specified in the YAML file.
+
 ## `plot_histogram.py`
 `plot_histogram.py` will generate the prefit and postfit plots for the fitting. Prefit plots can be based on the output of `make_histograms.py`, while postfit plots must be based on the Higgs combine output using FitDiagnostics method. Specifically, the postfit file this script uses must be the output of
 ```bash
 combine -M FitDiagnostics <WORKSPACE FILE> --redefineSignalPOIs SF_topmatched --saveShapes --saveWithUncertainties
 ```
-which gives the output file named `fitDiagnostics.root` containing postfit histograms required. The structure of this file is well known, and is hardcoded in this script.
+which gives the output file named `fitDiagnostics.root` containing postfit histograms required. The structure of this file is well known, and is hardcoded in this script. See [HiggsCombine example commands](./HiggsCombine#higgscombine-example-commands) for further details.
 
 You may choose to plot only prefit plots to inspect the distributions before fitting. To do this, omit the postfit section of the YAML input file.

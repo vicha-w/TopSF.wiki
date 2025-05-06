@@ -1,6 +1,8 @@
 # How to use the generated HiggsCombine datacard and accompanying ROOT file
-`make_histograms.py` accepts the YAML specfile indicating the locations of input ROOT files and all configurations, and outputs one HiggsCombine datacard and one ROOT file (containing required histograms) per pT category. Here are the instructions on how to use this datacard for statistical measurements using HiggsCombine.
+`make_histograms.py` accepts the YAML specfile indicating the locations of input ROOT files and all configurations, and outputs one HiggsCombine datacard and one ROOT file (containing required histograms) per pT category.
 
+## Step-by-step usage
+We will assume that you have installed HiggsCombine from https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/latest/.
 1. **Install `TagAndProbeExtended` model into HiggsCombine.** Scale factor measurements require the tag-and-probe model, which is described in `TagAndProbeExtended` model. The model is by default not available, so you need to copy and compile it.
     1. Download the model file from https://github.com/cms-jet/ParticleNetSF/blob/ParticleNet_TopW_SFs_NanoV9/TagAndProbeExtended.py
     2. Assuming that you have already installed HiggsCombine, copy the model file to `HiggsAnalysis/CombinedLimit/python`
@@ -31,7 +33,7 @@ Furthermore, in the following examples we will assume that `SF_topmatched` is th
     # with FitDiagnostics output file, please
     combine -M FitDiagnostics workspace.root --redefineSignalPOIs SF_topmatched <EXTRA FIT OPTIONS HERE>
     ```
-- Generate the FitDiagnostics output file for postfit plots. **Note that the output file from this method is required for `plot_histograms.py` script**, and it should contain both `--saveShapes` and `--saveWithUncertainties` options.
+- Generate the FitDiagnostics output file for postfit plots. **Note that the output file from this method is required for `plot_histograms.py` script**. Furthermore, this method alone does not save prefit and postfit distributions in the output file, so both `--saveShapes` and `--saveWithUncertainties` options must also be used.
     ```bash
     combine -M FitDiagnostics workspace.root --redefineSignalPOIs SF_topmatched --saveShapes --saveWithUncertainties <EXTRA FIT OPTIONS HERE>
 
