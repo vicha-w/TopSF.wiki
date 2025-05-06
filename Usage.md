@@ -63,3 +63,5 @@ combine -M FitDiagnostics <WORKSPACE FILE> --redefineSignalPOIs SF_topmatched --
 which gives the output file named `fitDiagnostics.root` containing postfit histograms required. The structure of this file is well known, and is hardcoded in this script. See [HiggsCombine example commands](./HiggsCombine#higgscombine-example-commands) for further details.
 
 You may choose to plot only prefit plots to inspect the distributions before fitting. To do this, omit the postfit section of the YAML input file.
+
+The output plot files will be located in `{SAVE_DIRECTORY}/{VARIABLE_NAME}/` with the names `{prefit|postfit}_{pass|fail}_{EVENT_CATEGORY}`, and are saved in both PNG and PDF formats.

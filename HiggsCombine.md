@@ -16,7 +16,7 @@ We will assume that you have installed HiggsCombine from https://cms-analysis.gi
     From this example, the tag-and-probe model we are using will define four scale factors with the range of [0, 2]. See [Tag-and-probe model used](#tag-and-probe-model-used) section for more details.
 
     **All `SF_*` parameters are declared as parameters of interest by this model by default.** If you want to focus on only one parameter, such as top-tagging scale factor `SF_topmatched`, add the option `--redefineSignalPOIs` into `combine`, e.g. `--redefineSignalPOIs SF_topmatched`.
-3. **Use the workspace file as HiggsCombine input.** Once the workspace file is created, you now have a creative freedom on whatever you want to measure with it. Refer to the example combine script for ideas to get you started.
+3. **Use the workspace file as HiggsCombine input.** Once the workspace file is created, you now have a creative freedom on whatever you want to measure with it. Refer to [example commands section](#higgscombine-example-commands) for ideas to get you started.
 
 ## MC/Data normalisation factor
 For the scale factor measurement, you may want to ensure that the total yield of MC events matches the total yield of data events in one fit. This is done using `norm_match_mc_data` parameter, defined at the bottom of the datacard just before `autoMCstats`. This parameter is calculated automatically from data yield divided by MC yield, and are frozen by default with `nuisance edit freeze norm_match_mc_data`. By converting the datacard into a workspace file, this parameter is also included in the workspace file.
