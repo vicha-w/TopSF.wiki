@@ -1,8 +1,8 @@
 # YAML input specifications
-Refer to `specfile_test_2018.yaml` and `plotfile_2018.yaml` for examples of YAML file structures for `make_histograms.py` and `plot_histograms.py`.
+Refer to `specfile_test_2022.yaml` and `plotfile_2022.yaml` for examples of YAML file structures for `make_histograms.py` and `plot_histograms.py`.
 
 ## `make_histograms.py`
-The YAML input for `make_histograms.py` must contain details about your input ROOT files and the configuation you would like to have.
+The YAML input for `make_histograms.py` must contain details about your input ROOT files and the configuation you would like to have. Example input file for this script is [`specfile_test_2022.yaml`](../blob/master/specfile_test_2022.yaml).
 
 ### Required options
 - `year`: Analysis year.
@@ -54,7 +54,7 @@ The YAML input for `make_histograms.py` must contain details about your input RO
   See `specfile_test_2022.yaml` for examples on how to use this option.
 
 ## `plot_histograms.py`
-The YAML input for `plot_histograms.py` has a different structure, aimed at plotting the prefit and postfit histograms as follows:
+The YAML input for `plot_histograms.py` has a different structure, aimed at plotting the prefit and postfit histograms. Example input file for this script is [`plotfile_test_2022.yaml`](../blob/master/plotfile_test_2022.yaml).
 
 ### Required Options
 - `lumi`: Integrated luminosity.
